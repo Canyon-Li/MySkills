@@ -1,0 +1,101 @@
+/* lesson-digest 基础样式（权威版本）
+ * 沉淀产出 guide 时，把本文件内容内联进页面的 <style>。
+ * 本文件持有全流程色板变量的权威定义；其他组件样式自配色板，不反向依赖本文件。
+ */
+:root {
+  --ink: #17202a; --muted: #5b6672; --accent: #0b5cad; --accent-soft: #eef4fb;
+  --line: #d8dee6; --bg: #ffffff; --card: #f6f8fa;
+  --good: #1a7f37; --good-bg: #eaf5ee; --bad: #b3261e; --bad-bg: #fbecec;
+  --warn: #8a5a00; --warn-bg: #fff7e0;
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font-size: 1.7rem; line-height: 1.3; margin: 0 0 .3em; }
+h2 { font-size: 1.25rem; margin: 2.4em 0 .6em; padding-bottom: .3em; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 1.6em 0 .4em; }
+h4 { margin: 1.2em 0 .4em; font-size: 1rem; }
+p, li { margin: .5em 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+strong { font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, "JetBrains Mono", monospace;
+  font-size: .88em; background: var(--card);
+  border: 1px solid var(--line); border-radius: 4px; padding: .1em .35em;
+}
+pre {
+  background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+  padding: .9em 1em; overflow-x: auto; line-height: 1.55;
+}
+pre code { background: none; border: 0; padding: 0; font-size: .85rem; }
+table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: .9rem; }
+th, td { border: 1px solid var(--line); padding: .45em .6em; text-align: left; vertical-align: top; }
+th { background: var(--card); font-weight: 600; }
+tbody tr:nth-child(even) { background: #fbfcfd; }
+blockquote { margin: 1em 0; padding: .7em 1em; border-left: 3px solid var(--accent); background: var(--accent-soft); }
+blockquote p { margin: .3em 0; }
+.callout {
+  border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 6px; background: var(--card); padding: .8em 1em; margin: 1.2em 0;
+}
+.callout.warn { border-left-color: var(--warn); background: var(--warn-bg); border-color: #eadfbc; }
+.callout .cap { font-weight: 600; margin-bottom: .2em; }
+.meta { color: var(--muted); font-size: .85rem; }
+.muted { color: var(--muted); }
+
+/* 结构图（box + arrow） */
+.diagram { display: flex; align-items: stretch; gap: .6em; margin: 1.2em 0; flex-wrap: wrap; }
+.diagram .box {
+  border: 1.5px solid var(--ink); border-radius: 6px;
+  padding: .5em .8em; text-align: center; background: var(--card);
+}
+.diagram .box b { display: block; font-size: .95rem; }
+.diagram .box span { color: var(--muted); font-size: .8rem; }
+.diagram .arrow { display: flex; align-items: center; color: var(--accent); font-weight: 600; font-size: .85rem; }
+
+/* 时间线对比（耗时条块） */
+.tl { margin: 1em 0 1.6em; }
+.tl .cap { font-weight: 600; margin-bottom: .3em; }
+.tl .row { display: flex; gap: 2px; height: 36px; }
+.seg {
+  display: flex; align-items: center; justify-content: center;
+  font-size: .72rem; color: #fff; border-radius: 4px;
+  white-space: nowrap; overflow: hidden; flex: none;
+}
+.core { background: #0b5cad; }
+.slow { background: #c0504d; }
+.mqseg { background: #1a7f37; }
+.after {
+  display: flex; align-items: center; justify-content: center; height: 36px;
+  background: repeating-linear-gradient(45deg, #f6f8fa, #f6f8fa 6px, #edf1f5 6px, #edf1f5 12px);
+  color: #5b6672; font-size: .78rem; border: 1px dashed #b7c0ca; border-radius: 4px; margin-top: 4px;
+}
+.waitbar { margin-top: 4px; text-align: center; font-size: .8rem; font-weight: 600; }
+.wait-red { color: #b3261e; }
+.wait-green { color: #1a7f37; }
+
+/* 卡片三联 */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8em; margin: 1.2em 0; }
+@media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
+.cards .c { border: 1.5px solid var(--line); border-radius: 8px; padding: .8em .9em; background: #fff; }
+.cards .c b { display: block; font-size: .98rem; margin-bottom: .2em; }
+.cards .c small { color: var(--muted); font-size: .8rem; display: block; }
+
+/* 大图容器 */
+figure { margin: 1.6em 0; }
+figure svg { width: 100%; height: auto; }
+figcaption { font-size: .85rem; color: var(--muted); margin-top: .4em; }
+
+footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+@media print {
+  a { color: var(--ink); }
+}
