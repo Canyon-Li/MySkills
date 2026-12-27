@@ -1,4 +1,4 @@
-/* quiz-multiselect 组件样式（自包含版本：含页面基础样式与色板，不依赖任何外部 CSS）
+/* quiz-creator 组件样式（自包含版本：含页面基础样式与色板，不依赖任何外部 CSS）
  * 色板与 lesson-digest 的 base.css 保持相同的值；两份文件各自独立维护。
  */
 :root {
@@ -37,6 +37,7 @@ footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--line); c
 .q .opt:disabled { cursor: default; }
 .q .opt.selected { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .q .opt.correct { border-color: var(--good); background: var(--good-bg); color: var(--good); font-weight: 600; }
+.q .opt.missed { border-color: var(--good); background: var(--good-bg); color: var(--good); border-style: dashed; font-weight: 600; }
 .q .opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); font-weight: 600; }
 .q .opt.plain { opacity: .45; }
 .q .explain {

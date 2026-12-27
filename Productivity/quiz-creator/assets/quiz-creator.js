@@ -1,7 +1,8 @@
-/* quiz-multiselect 组件（权威版本）
- * 用法：页面中放置 <script type="application/json" data-quiz>…</script>，
- * 内容为题目数组：{ "q": "题干", "options": [...], "answers": [下标数组], "explain": "解析" }
+/* quiz-creator 组件（权威版本）
+ * 用法：页面中放置 <script type="application/json" data-quiz>…<\/script>，
+ * 内容为题目数组：{ "q": "题干", "type": "single"（可选，单选题）, "options": [...], "answers": [下标数组], "explain": "解析" }
  * 判分规则：选中集合与 answers 完全相等才算答对。
+ * 注：本文件会被整体内联进 HTML，注释中的闭合 script 标签必须写成 <\/script>，勿改回字面闭合标签。
  */
 (function () {
   "use strict";
@@ -22,7 +23,7 @@
     }
     questions.forEach(function (item, qi) {
       var box = el("div", "q");
-      box.appendChild(el("div", "qno", "第 " + (qi + 1) + " 题 / 共 " + questions.length + " 题 · 多选"));
+      box.appendChild(el("div", "qno", "第 " + (qi + 1) + " 题 / 共 " + questions.length + " 题 · " + (item.type === "single" ? "单选" : "多选")));
       box.appendChild(el("div", "qtext", item.q));
       var answers = item.answers;
       var selected = [];
@@ -55,7 +56,8 @@
         opts.forEach(function (b, i) {
           b.disabled = true;
           b.classList.remove("selected");
-          if (answers.indexOf(i) >= 0) b.classList.add("correct");
+          if (answers.indexOf(i) >= 0)
+            b.classList.add(selected.indexOf(i) >= 0 ? "correct" : "missed");
           else if (selected.indexOf(i) >= 0) b.classList.add("wrong");
           else b.classList.add("plain");
         });
